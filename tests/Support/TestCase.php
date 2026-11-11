@@ -41,7 +41,7 @@ abstract class TestCase extends BaseTestCase
     {
         $messages = [];
         for ($i = 0; $i < $count; $i++) {
-            $messages[] = ['id' => '0192f1b2-0000-7000-8000-00000000000' . $i, 'to' => '+225070000000' . $i, 'status' => 'queued', 'segments' => 1, 'carrier' => 'orange', 'reference' => null];
+            $messages[] = ['id' => '0192f1b2-0000-7000-8000-00000000000' . $i, 'to' => '+225070000000' . $i, 'status' => 'queued', 'segments' => 1, 'carrier' => 'orange', 'country' => 'CI', 'reference' => null];
         }
 
         return ['data' => [
@@ -64,6 +64,7 @@ abstract class TestCase extends BaseTestCase
             'status' => $status,
             'segments' => 1,
             'carrier' => 'orange',
+            'country' => 'CI',
             'reference' => 'commande-1234',
             'error' => null,
             'test' => true,

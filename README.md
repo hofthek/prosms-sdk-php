@@ -109,7 +109,7 @@ $result = $prosms->sms->send(
 );
 
 foreach ($result->messages as $message) {
-    echo "{$message->to} : {$message->id} ({$message->segments} segment(s), {$message->carrier})\n";
+    echo "{$message->to} : {$message->id} ({$message->segments} segment(s), {$message->country}, {$message->carrier})\n";
 }
 foreach ($result->rejected as $rejected) {
     echo "Refusé : {$rejected->to} ({$rejected->reason})\n"; // invalid_number, no_route…
@@ -119,6 +119,8 @@ echo $result->segments;         // segments acceptés au total
 var_dump($result->test);        // true avec une clé de test
 var_dump($result->ids());       // identifiants des messages acceptés
 ```
+
+`country` est le pays du destinataire (code ISO à 2 lettres : `CI`, `SN`…, `null` si l'API ne le renvoie pas) et `carrier` son opérateur (`orange`, `mtn`, `moov` en Côte d'Ivoire ; `yas`, `expresso`… ailleurs ; `international` ou `unknown`). La liste des opérateurs est ouverte : une valeur inconnue est conservée telle quelle.
 
 Les numéros invalides ne font pas échouer l'envoi : ils sont listés dans `rejected`, sans être facturés. Si **aucun** numéro n'est accepté, l'API répond `422 no_valid_recipient` (voir [Gestion des erreurs](#gestion-des-erreurs)).
 

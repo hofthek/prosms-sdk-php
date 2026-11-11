@@ -4,6 +4,12 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Le 
 
 ## [Non publié]
 
+## [1.2.0] - 2026-11-11
+
+### Ajouté
+
+- `AcceptedMessage::$country` et `Message::$country` : pays du destinataire (code ISO à 2 lettres), `null` si l'API ne le renvoie pas. `carrier` devient une liste ouverte (nouveaux opérateurs des autres pays, par exemple `yas` ou `expresso`) : une valeur inconnue est conservée telle quelle.
+
 ### Retiré
 
 - `Message::$operatorReference` et `WebhookMessage::$operatorReference` (ajoutés en 1.1.0) : l'API ne renvoie plus `operator_reference`, ni dans `GET /v1/sms` et `GET /v1/sms/{id}`, ni dans les webhooks `message.status`.

@@ -72,7 +72,7 @@ final class SmsTest extends TestCase
     {
         $client = $this->client();
         $this->transport->push(202, ['data' => [
-            'messages' => [['id' => 'abc', 'to' => '+2250700000000', 'status' => 'queued', 'segments' => 2, 'carrier' => 'orange', 'reference' => 'r1']],
+            'messages' => [['id' => 'abc', 'to' => '+2250700000000', 'status' => 'queued', 'segments' => 2, 'carrier' => 'orange', 'country' => 'CI', 'reference' => 'r1']],
             'rejected' => [['to' => '12', 'reason' => 'invalid_number']],
             'segments' => 2,
             'cost' => ['national' => 2, 'international' => 0],
@@ -87,6 +87,7 @@ final class SmsTest extends TestCase
         self::assertSame('+2250700000000', $result->messages[0]->to);
         self::assertSame(2, $result->messages[0]->segments);
         self::assertSame('orange', $result->messages[0]->carrier);
+        self::assertSame('CI', $result->messages[0]->country);
         self::assertSame('r1', $result->messages[0]->reference);
         self::assertSame('12', $result->rejected[0]->to);
         self::assertSame('invalid_number', $result->rejected[0]->reason);
@@ -225,6 +226,49 @@ final class SmsTest extends TestCase
         self::assertSame('expired', $message->status);
         self::assertNull($message->statusEnum());
         self::assertFalse($message->isFinal());
+    }
+
+    public function testCarrierOfAnotherCountryAndCountryAreKept(): void
+    {
+        $client = $this->client();
+        $submitted = self::submitted();
+        $submitted['data']['messages'][0] = ['to' => '+221770000000', 'carrier' => 'yas', 'country' => 'SN'] + $submitted['data']['messages'][0];
+        $this->transport
+            ->push(202, $submitted)
+            ->push(200, ['data' => ['to' => '+221770000000', 'carrier' => 'yas', 'country' => 'SN'] + self::message()]);
+
+        $result = $client->sms->send(to: '+221770000000', text: 'Bonjour');
+        self::assertSame('yas', $result->messages[0]->carrier);
+        self::assertSame('SN', $result->messages[0]->country);
+
+        $message = $client->sms->get('id');
+        self::assertSame('yas', $message->carrier);
+        self::assertSame('SN', $message->country);
+    }
+
+    public function testMissingCountryIsNull(): void
+    {
+        $client = $this->client();
+        $submitted = self::submitted();
+        unset($submitted['data']['messages'][0]['country']);
+        $legacy = self::message();
+        unset($legacy['country']);
+        $this->transport->push(202, $submitted)->push(200, ['data' => $legacy]);
+
+        self::assertNull($client->sms->send(to: '0700000000', text: 'Bonjour')->messages[0]->country);
+
+        $message = $client->sms->get('id');
+        self::assertNull($message->country);
+        self::assertSame('orange', $message->carrier);
+    }
+
+    public function testModelsStillAcceptThePositionalArgumentsOfVersion1(): void
+    {
+        $accepted = new AcceptedMessage('abc', '+2250700000000', 'queued', 1, 'orange', 'r1');
+        self::assertNull($accepted->country);
+
+        $message = new Message('abc', '+2250700000000', 'BOUTIQUE', 'Bonjour', 'queued', 1, 'orange', null, null, true, null, null, null, null, null);
+        self::assertNull($message->country);
     }
 
     public function testListSerializesFilters(): void
