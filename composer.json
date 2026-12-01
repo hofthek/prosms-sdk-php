@@ -11,11 +11,11 @@
         "cote-d-ivoire",
         "webhook"
     ],
-    "homepage": "https://prosms.ci",
+    "homepage": "https://prosms.pro",
     "authors": [
         {
             "name": "ProSMS",
-            "homepage": "https://prosms.ci"
+            "homepage": "https://prosms.pro"
         }
     ],
     "require": {

@@ -29,7 +29,7 @@ final class ProSms
 {
     public const VERSION = '1.2.0';
 
-    public const DEFAULT_BASE_URL = 'https://api.prosms.ci';
+    public const DEFAULT_BASE_URL = 'https://api.prosms.pro';
 
     public readonly SmsService $sms;
 
@@ -49,7 +49,7 @@ final class ProSms
     /**
      * @param string|null                $apiKey        Clé `psk_live_…` ou `psk_test_…` ; à défaut `PROSMS_API_KEY`.
      * @param string|null                $baseUrl       Origine de l'API, sans `/v1` ; à défaut `PROSMS_BASE_URL`,
-     *                                                  puis `https://api.prosms.ci`.
+     *                                                  puis `https://api.prosms.pro`.
      * @param string|null                $signingSecret Secret de l'application (`whsec_…`) pour signer chaque
      *                                                  requête ; à défaut `PROSMS_SIGNING_SECRET`.
      * @param float                      $timeout       Délai maximal par tentative, en secondes.
@@ -83,7 +83,7 @@ final class ProSms
         }
         $scheme = parse_url($baseUrl, PHP_URL_SCHEME);
         if (! in_array($scheme, ['http', 'https'], true) || parse_url($baseUrl, PHP_URL_HOST) === null) {
-            throw new InvalidArgumentError(sprintf('baseUrl invalide (« %s ») : URL http(s) attendue, par exemple https://api.prosms.ci.', $baseUrl));
+            throw new InvalidArgumentError(sprintf('baseUrl invalide (« %s ») : URL http(s) attendue, par exemple https://api.prosms.pro.', $baseUrl));
         }
 
         $signingSecret ??= self::env('PROSMS_SIGNING_SECRET');

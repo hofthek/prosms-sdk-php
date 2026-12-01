@@ -118,7 +118,7 @@ final class Psr18TransportTest extends TestCase
         self::assertSame(5, $balance->national);
         self::assertSame(10, $prosms->lastRateLimit?->remaining);
         self::assertSame('GET', $client->sent->method);
-        self::assertSame('https://api.prosms.ci/v1/balance', $client->sent->uri);
+        self::assertSame('https://api.prosms.pro/v1/balance', $client->sent->uri);
         self::assertSame('Bearer psk_test_abcdefgh.x', $client->sent->headers['Authorization']);
     }
 

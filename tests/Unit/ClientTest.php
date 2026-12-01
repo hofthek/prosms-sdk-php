@@ -117,7 +117,7 @@ final class ClientTest extends TestCase
     public function testRejectsInvalidBaseUrlTimeoutAndRetries(): void
     {
         foreach ([
-            fn () => new ProSms(apiKey: self::API_KEY, baseUrl: 'api.prosms.ci'),
+            fn () => new ProSms(apiKey: self::API_KEY, baseUrl: 'api.prosms.pro'),
             fn () => new ProSms(apiKey: self::API_KEY, timeout: 0),
             fn () => new ProSms(apiKey: self::API_KEY, maxRetries: -1),
         ] as $factory) {

@@ -1,6 +1,6 @@
 # ProSMS pour PHP
 
-SDK PHP officiel de l'[API publique ProSMS](https://prosms.ci) (`/v1`) : envoi de SMS et de codes à usage unique, suivi des messages, solde, senders et vérification des webhooks.
+SDK PHP officiel de l'[API publique ProSMS](https://prosms.pro) (`/v1`) : envoi de SMS et de codes à usage unique, suivi des messages, solde, senders et vérification des webhooks.
 
 - PHP 8.1 ou plus récent, extensions `curl` et `json`, aucune autre dépendance.
 - Réessais automatiques sûrs, grâce à l'`Idempotency-Key`.
@@ -64,7 +64,7 @@ Les paramètres s'écrivent en **arguments nommés** (`to:`, `text:`…), en cam
 ```php
 $prosms = new ProSms(
     apiKey: 'psk_live_…',               // ou variable d'environnement PROSMS_API_KEY
-    baseUrl: 'https://api.prosms.ci',   // ou PROSMS_BASE_URL ; origine sans /v1
+    baseUrl: 'https://api.prosms.pro',   // ou PROSMS_BASE_URL ; origine sans /v1
     signingSecret: 'whsec_…',           // ou PROSMS_SIGNING_SECRET ; signe chaque requête
     timeout: 30.0,                      // secondes, par tentative
     maxRetries: 2,                      // réessais automatiques
@@ -74,7 +74,7 @@ $prosms = new ProSms(
 | Option | Défaut | Rôle |
 |---|---|---|
 | `apiKey` | `PROSMS_API_KEY` | Clé `psk_live_…` ou `psk_test_…`, obligatoire. |
-| `baseUrl` | `PROSMS_BASE_URL`, sinon `https://api.prosms.ci` | Origine de l'API, sans `/v1`. |
+| `baseUrl` | `PROSMS_BASE_URL`, sinon `https://api.prosms.pro` | Origine de l'API, sans `/v1`. |
 | `signingSecret` | `PROSMS_SIGNING_SECRET`, sinon aucun | Secret de l'application : signe les requêtes, et sert par défaut à vérifier les webhooks. |
 | `timeout` | `30.0` | Délai maximal par tentative, en secondes. |
 | `maxRetries` | `2` | Nombre de réessais automatiques. |
