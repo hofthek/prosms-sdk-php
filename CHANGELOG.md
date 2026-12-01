@@ -4,6 +4,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Le 
 
 ## [Non publié]
 
+## [1.2.1] - 2026-12-01
+
 ### Corrigé
 
 - Adresse par défaut de l'API : `https://api.prosms.pro` (`ProSms::DEFAULT_BASE_URL`, au lieu de `https://api.prosms.ci`, qui n'existe pas). Sans `baseUrl` ni `PROSMS_BASE_URL`, les appels échouaient ; ils atteignent maintenant l'API ProSMS. Liens vers le site : `https://prosms.pro`.
